@@ -1,0 +1,28 @@
+Algorithm Sentence_Stats
+Variables:
+    ch : character
+    length, words, vowels : integer
+    vowels_set = ['a','e','i','o','u','A','E','I','O','U']
+
+Begin
+    length ← 0
+    words ← 1         // Start at 1 because the first word starts before the first space
+    vowels ← 0
+
+    Read character ch
+    While ch ≠ '.'
+        length ← length + 1
+
+        If ch = ' ' Then
+            words ← words + 1
+        ElseIf ch ∈ vowels_set Then
+            vowels ← vowels + 1
+        EndIf
+
+        Read next character ch
+    EndWhile
+
+    Write "Length: ", length
+    Write "Words: ", words
+    Write "Vowels: ", vowels
+End
