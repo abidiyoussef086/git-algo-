@@ -1,0 +1,53 @@
+Algorithm Sum_Distinct_Elements
+Variables:
+    set1, set2 : array of integer
+    n1, n2, i, j, sum : integer
+    found : boolean
+
+Begin
+    sum ← 0
+
+    Write("Enter size of Set1: ")
+    Read(n1)
+    Write("Enter elements of Set1:")
+    For i ← 1 to n1 do
+        Read(set1[i])
+    EndFor
+
+    Write("Enter size of Set2: ")
+    Read(n2)
+    Write("Enter elements of Set2:")
+    For i ← 1 to n2 do
+        Read(set2[i])
+    EndFor
+
+    // Check elements in Set1 not in Set2
+    For i ← 1 to n1 do
+        found ← False
+        For j ← 1 to n2 do
+            If set1[i] = set2[j] Then
+                found ← True
+                Exit For
+            EndIf
+        EndFor
+        If found = False Then
+            sum ← sum + set1[i]
+        EndIf
+    EndFor
+
+    // Check elements in Set2 not in Set1
+    For i ← 1 to n2 do
+        found ← False
+        For j ← 1 to n1 do
+            If set2[i] = set1[j] Then
+                found ← True
+                Exit For
+            EndIf
+        EndFor
+        If found = False Then
+            sum ← sum + set2[i]
+        EndIf
+    EndFor
+
+    Write("Sum of distinct elements = ", sum)
+End

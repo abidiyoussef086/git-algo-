@@ -1,0 +1,33 @@
+Algorithm Check_Orthogonal_Vectors_Function
+Variables:
+    v1, v2 : array of real
+    n, m, i, j : integer
+    ps : real
+
+Begin
+    Write("Enter the dimension of vectors: ")
+    Read(n)
+
+    Write("Enter number of vector pairs: ")
+    Read(m)
+
+    For i ← 1 to m do
+        Write("Enter vector v1(", i, "):")
+        For j ← 1 to n do
+            Read(v1[j])
+        EndFor
+
+        Write("Enter vector v2(", i, "):")
+        For j ← 1 to n do
+            Read(v2[j])
+        EndFor
+
+        ps ← dot_product(v1, v2, n)
+
+        If ps = 0 Then
+            Write("Vectors ", i, " are orthogonal.")
+        Else
+            Write("Vectors ", i, " are not orthogonal.")
+        EndIf
+    EndFor
+End
